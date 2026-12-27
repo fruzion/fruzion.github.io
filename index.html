@@ -150,9 +150,11 @@ section h2{font-size:clamp(38px,11vw,54px);margin-bottom:28px}
 footer::after{font-size:21vw}
 .btn{padding:16px 28px}}
 @media(prefers-reduced-motion:reduce){.hero h1,.hero p,.hero .btn,form>*,.steps button{animation:none}}
+.load{animation:bail .5s 8s forwards}@keyframes bail{to{visibility:hidden}}
 </style>
 </head>
 <body>
+<div class="load"><span>0</span><small>FRUZION</small></div>
 <nav><b>FRUZION</b><div><a href="#flavors">Flavours</a><a href="#journey">Journey</a><a href="#order">Contact</a></div></nav>
 
 <section class="hero">
@@ -484,7 +486,8 @@ show('orange');
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches) setInterval(()=>{ if(scrollY<innerHeight*.5&&Date.now()-held>12000){const n=Object.keys(COL);show(n[(n.indexOf(heroK)+1)%n.length]);} },4500);
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const grain=document.createElement('div'); grain.className='grain'; document.body.appendChild(grain);
-if(!calm){ const load=document.createElement('div'); load.className='load'; load.innerHTML='<span>0</span><small>FRUZION</small>'; document.body.appendChild(load);
+if(calm) document.querySelector('.load').remove();
+if(!calm){ const load=document.querySelector('.load');
   const n=load.firstChild, t0=performance.now(); (function count(now){const p=Math.min(1,Math.max(0,(now-t0)/1400)); n.textContent=Math.round(p*100); if(p<1) requestAnimationFrame(count); else {load.classList.add('done'); setTimeout(()=>load.remove(),1000);}})(t0); }
 
 </script>
