@@ -1,0 +1,12 @@
+﻿<!DOCTYPE html><html lang="en"><head><title>Products | Fruzion</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;background:#0b0908;color:#fbf5ec;font:16px/1.6 system-ui,sans-serif}nav{display:flex;justify-content:space-between;padding:20px 6vw}a{color:inherit;text-decoration:none;margin-left:18px}main{padding:30px 6vw 80px}h1{font:900 clamp(38px,7vw,80px)/1.1 Georgia,serif}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}.c{border-radius:18px;padding:24px;background:linear-gradient(160deg,var(--c),#15100d 70%);transition:transform .3s}.c:hover{transform:translateY(-8px) rotate(-1deg)}form{display:grid;gap:12px;max-width:380px}input,button{padding:14px;border-radius:10px;border:1px solid #fff3;background:#1a1512;color:inherit;font:inherit}button{background:#ff8a1f;color:#140d08;font-weight:700;cursor:pointer}</style>
+<nav><b><a href="index.html" style="margin:0">FRUZION</a></b><div><a href="index.html">Home</a><a href="products.html">Products</a><a href="login.html">Login</a></div></nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script src="config.js"></script></head><body>
+<main><h1>Our products</h1><p id="note"></p><div class="g" id="list"></div></main>
+<script>
+const F=[['Orange','#c96a10'],['Mango','#c98a00'],['Strawberry','#a9143c'],['Pomegranate','#7d1030'],['Apple','#4f8a22'],['Kiwi','#5f7f1a'],['Pineapple','#a8870c'],['Watermelon','#b02a48']];
+const show=rows=>list.replaceChildren(...rows.map(r=>{const c=document.createElement('div');c.className='c';c.style.setProperty('--c',r.color);const h=document.createElement('h3'),s=document.createElement('p');h.textContent=r.name;s.textContent=r.description;c.append(h,s);return c;}));
+const sample=['Juice','Fusion','Shot'].flatMap(t=>F.map(([n,c])=>({name:n+' '+t,description:t==='Shot'?'A small, bold serving.':t==='Fusion'?'Blended with seasonal fruit.':'Made from '+n.toLowerCase()+'.',color:c})));
+(async()=>{ if(!window.db){show(sample);note.textContent='Sample range. Availability to be confirmed.';return;}
+ const {data,error}=await db.from('products').select('name,description,color').order('id'); if(error){note.textContent='Products could not load. Please try again.';return;} show(data); })();
+</script></body></html>
